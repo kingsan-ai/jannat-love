@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f7">
+  <title>জান্নাতের জন্য ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">♡　🌸　✧　💕　🌷　♡　✨</div>
+  <main class="story">
+    <header>
+      <div class="brand">জান্নাতের জন্য ❤️</div>
+      <div class="progress" id="progress"><i></i></div>
+    </header>
+
+    <section class="screen active" id="s1">
+      <div class="illustration">🐰🌸</div>
+      <span class="kicker">একটি ছোট্ট সারপ্রাইজ</span>
+      <h1>হ্যালো জান্নাত! 🌸</h1>
+      <p>তোমার জন্য ছোট্ট একটা সারপ্রাইজ আছে।<br>দেখবে?</p>
+      <button class="primary" onclick="next(2)">হ্যাঁ, দেখব ❤️</button>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="illustration">🐱💗</div>
+      <span class="kicker">একটু মনোযোগ দাও…</span>
+      <h1>জান্নাত, তোমাকে একটা কথা বলার ছিল।</h1>
+      <p>অনেক দিন ধরেই ভাবছি কীভাবে বলব…<br>আজ সাহস করে বলেই ফেলি। 🥺</p>
+      <button class="primary" onclick="next(3)">এরপর কী? 💗</button>
+      <button class="secondary" onclick="next(1)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="envelope-wrap" onclick="revealLetter()">
+        <div class="envelope" id="env"><span>💌</span></div>
+      </div>
+      <span class="kicker">শুধু তোমার জন্য</span>
+      <h1>একটা ছোট্ট চিঠি…</h1>
+      <p>খামটার ওপর চাপ দাও, চিঠিটা খুলে দেখো।</p>
+      <article id="letter" class="letter hidden">
+        <p>প্রিয় জান্নাত, ❤️</p>
+        <p>তোমার সঙ্গে কথা বলতে বলতে তুমি আমার কাছে কতটা বিশেষ হয়ে গেছ, সেটা হয়তো ঠিকভাবে কখনো বলা হয়নি। তোমার হাসি, তোমার কথা, তোমার ছোট ছোট অভিমান—সবই আমার কাছে ভীষণ আপন লাগে।</p>
+        <p>তোমাকে ভালো লাগার কথাটা আজ নিজের মুখে বলতে চাই। তোমাকে কোনো চাপ দিতে চাই না। শুধু আমার মনের কথাটা সুন্দর করে তোমার কাছে পৌঁছে দিতে চাই। 🌷</p>
+        <p>— তোমার জন্য মনের কথা বলা একজন ❤️</p>
+      </article>
+      <button class="primary" onclick="next(4)">আরেকটা কথা বলি… 💞</button>
+      <button class="secondary" onclick="next(2)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="illustration">🧸🌹</div>
+      <span class="kicker">একটা প্রশ্ন…</span>
+      <h1>জান্নাত, তুমি কি আমার জীবনের সবচেয়ে বিশেষ মানুষ হয়ে থাকবে? ❤️</h1>
+      <p>আমি তোমাকে মন থেকে ভালোবাসি।</p>
+      <div class="choice-area">
+        <button class="primary" onclick="sayYes()">হ্যাঁ ❤️</button>
+        <button class="no" id="noBtn" onmouseenter="escapeNo()" ontouchstart="escapeNo()" onclick="escapeNo()">না 🙈</button>
+      </div>
+      <div class="reply hidden" id="reply"></div>
+      <button class="secondary" onclick="next(3)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="illustration">💗🌹💕</div>
+      <span class="kicker">শুধু তোমার জন্য ❤️</span>
+      <h1 class="love-heading">I LOVE YOU ❤️</h1>
+      <div id="loveButtons" class="love-buttons">
+        <button class="primary" onclick="next(6)">I Love You Too ❤️</button>
+        <button class="secondary" onclick="teaseLove()">ভালোবাসি না 🙈</button>
+      </div>
+      <h2 id="teaseMessage" class="tease hidden">ওরে বাটপার! 😂</h2>
+      <button class="secondary back" onclick="next(4)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen" id="s6">
+      <span class="kicker">একটু তোমাকে দেখি 🌸</span>
+      <h1>এই যে আমাদের জান্নাত!</h1>
+      <p>তোমার ছবিটা আমার এই সারপ্রাইজের সবচেয়ে সুন্দর অংশ।</p>
+      <div class="photo-card"><img src="assets/jannat.png" alt="জান্নাতের ছবি" onerror="imageFallback(this,'জান্নাতের ছবি এখানে বসবে 🌷')"></div>
+      <button class="primary" onclick="next(7)">এবার আমার ছবি দেখো 😊</button>
+      <button class="secondary" onclick="next(5)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen" id="s7">
+      <span class="kicker">আর এবার আমি… 😊</span>
+      <h1>এই ছবিটা তোমার জন্য।</h1>
+      <p>সারপ্রাইজের পরের অংশে আমার ছবিটাও থাকুক।</p>
+      <div class="photo-card lavender"><img src="assets/me.png" alt="আমার ছবি" onerror="imageFallback(this,'তোমার ছবি এখানে বসবে ✨')"></div>
+      <button class="primary" onclick="next(8)">শেষ সারপ্রাইজটা দেখো 💖</button>
+      <button class="secondary" onclick="next(6)">আগের পেজে ↩️</button>
+    </section>
+
+    <section class="screen finale" id="s8">
+      <span class="kicker">আমাদের ছোট্ট স্মৃতি</span>
+      <h1>দুটি ছবি, একটুখানি ভালোবাসা ❤️</h1>
+      <div class="duo">
+        <div class="photo-card small"><img src="assets/jannat.png" alt="জান্নাত" onerror="imageFallback(this,'জান্নাত 🌸')"></div>
+        <div class="center-heart">❤️</div>
+        <div class="photo-card small lavender"><img src="assets/me.png" alt="আমি" onerror="imageFallback(this,'আমি 😊')"></div>
+      </div>
+      <div class="petals">🌹 ✨ 🌸 💕 🌷 ✨ 🌹</div>
+      <h2>দুটি আলাদা ছবি, কিন্তু একটি সুন্দর স্মৃতি হয়ে থাকুক। ❤️</h2>
+      <button class="primary" onclick="restart()">আবার শুরু থেকে দেখো 🌸</button>
+      <button class="secondary" onclick="next(7)">আগের পেজে ↩️</button>
+      <button class="secondary" onclick="share()">হোয়াটসঅ্যাপে পাঠাও 💌</button>
+    </section>
+    <footer>ভালোবাসা দিয়ে বানানো ❤️</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
